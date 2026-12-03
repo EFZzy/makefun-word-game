@@ -1,0 +1,117 @@
+/* Spark Ladder: warm paper, dark ink, teal and gold. System fonts only, no network. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: #faf3e3;
+  color: #2b2118;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  min-height: 100vh;
+}
+#app { max-width: 920px; margin: 0 auto; padding: 14px 22px 26px; }
+#topbar {
+  display: flex; justify-content: space-between; align-items: baseline;
+  border-bottom: 3px solid #2b2118; padding-bottom: 8px; margin-bottom: 10px;
+}
+#brand { font-weight: 900; letter-spacing: 2px; font-size: 20px; color: #0f766e; }
+#best-line { font-weight: 700; color: #7a6a55; letter-spacing: 1px; }
+#best-line span { color: #2b2118; font-size: 20px; }
+
+.screen { text-align: center; }
+h1 { font-size: 64px; line-height: 0.95; margin: 14px 0 8px; letter-spacing: 3px; color: #0f766e; }
+h2 { font-size: 22px; letter-spacing: 2px; margin: 0 0 10px; }
+.tagline { font-size: 19px; color: #7a6a55; margin: 4px 0 14px; }
+.panel {
+  background: #fffdf6; border: 2px solid #e3d5b8; border-radius: 14px;
+  padding: 16px 20px; margin: 12px auto; text-align: left;
+  box-shadow: 0 2px 0 #e3d5b8;
+}
+.howto { max-width: 720px; }
+.howto ol { margin: 0; padding-left: 24px; font-size: 17px; line-height: 1.65; }
+.howto li { margin-bottom: 4px; }
+.example { font-family: ui-monospace, "SF Mono", Menlo, monospace; background: #f3e7cf; padding: 1px 7px; border-radius: 6px; }
+.controls { margin: 12px 0 0; padding-top: 10px; border-top: 1px dashed #e3d5b8; color: #7a6a55; font-size: 15px; }
+.footnote { color: #7a6a55; font-size: 14px; }
+
+.big-btn {
+  font: inherit; font-size: 22px; font-weight: 800; letter-spacing: 1px;
+  background: #0f766e; color: #fff; border: 0; border-radius: 12px;
+  padding: 14px 34px; margin: 12px 0 6px; cursor: pointer;
+  box-shadow: 0 4px 0 #0b5a54;
+}
+.big-btn:hover { background: #0b5a54; }
+.big-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #0b5a54; }
+
+#hud { display: flex; gap: 10px; margin: 4px 0 10px; }
+.hud-box {
+  flex: 1; background: #fffdf6; border: 2px solid #e3d5b8; border-radius: 12px; padding: 8px 12px;
+}
+.time-box { flex: 1.6; text-align: left; }
+.hud-label { font-size: 12px; font-weight: 800; letter-spacing: 2px; color: #7a6a55; }
+.hud-value { font-size: 28px; font-weight: 900; line-height: 1.1; }
+.hearts { color: #b91c1c; letter-spacing: 2px; }
+#time-bar { height: 12px; background: #f3e7cf; border-radius: 6px; margin-top: 6px; overflow: hidden; }
+#time-fill { height: 100%; width: 100%; background: #0f766e; border-radius: 6px; transition: width 0.2s linear; }
+#time-fill.low { background: #b91c1c; }
+
+#ladder-card { text-align: center; padding: 12px 16px; }
+#ladder-words { display: flex; justify-content: center; align-items: center; gap: 22px; }
+.ladder-label { font-size: 12px; font-weight: 800; letter-spacing: 2px; color: #7a6a55; margin-bottom: 4px; }
+#ladder-arrow { font-size: 30px; color: #d97706; font-weight: 900; }
+#ladder-meta { display: flex; justify-content: center; gap: 26px; margin-top: 10px; font-size: 15px; color: #7a6a55; }
+#spark-badge { background: #fde9c8; color: #92400e; border-radius: 20px; padding: 3px 12px; font-weight: 600; }
+#spark-badge b { font-size: 17px; }
+
+.tiles { display: inline-flex; gap: 6px; }
+.tile {
+  width: 44px; height: 52px; display: inline-flex; align-items: center; justify-content: center;
+  background: #fffdf6; border: 2px solid #2b2118; border-radius: 9px;
+  font-size: 30px; font-weight: 900; text-transform: uppercase;
+}
+.tile.spark { background: #fde9c8; border-color: #d97706; color: #92400e; }
+.tiles.big .tile { width: 56px; height: 64px; font-size: 38px; }
+#current-row { margin: 12px 0 4px; }
+
+#input-row { display: flex; gap: 10px; justify-content: center; margin: 10px 0 4px; }
+#word-input {
+  font: inherit; font-size: 26px; font-weight: 800; letter-spacing: 6px; text-transform: uppercase;
+  text-align: center; width: 250px; padding: 10px 8px;
+  border: 3px solid #0f766e; border-radius: 12px; background: #fff; color: #2b2118; outline: none;
+}
+#word-input:focus { border-color: #d97706; }
+.action-btn {
+  font: inherit; font-size: 20px; font-weight: 800; background: #d97706; color: #fff;
+  border: 0; border-radius: 12px; padding: 10px 22px; cursor: pointer; box-shadow: 0 4px 0 #92400e;
+}
+.action-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #92400e; }
+
+#message { font-size: 18px; font-weight: 700; min-height: 26px; margin: 8px 0 4px; }
+#message.good { color: #15803d; }
+#message.bad { color: #b91c1c; }
+#message.info { color: #7a6a55; }
+
+#chain-row { margin: 6px 0; }
+.chain { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; min-height: 34px; }
+.chain-word {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace; font-weight: 700; font-size: 15px;
+  background: #f3e7cf; border: 1px solid #e3d5b8; border-radius: 7px; padding: 5px 9px; text-transform: uppercase;
+}
+.chain-word.latest { background: #dcf2e3; border-color: #15803d; }
+.chain-word .pts { color: #0f766e; }
+
+#play-buttons { display: flex; gap: 10px; justify-content: center; margin-top: 10px; }
+.small-btn {
+  font: inherit; font-size: 15px; font-weight: 700; background: #fffdf6; color: #2b2118;
+  border: 2px solid #e3d5b8; border-radius: 10px; padding: 9px 16px; cursor: pointer;
+}
+.small-btn:hover { border-color: #0f766e; }
+
+.score-panel { text-align: center; max-width: 640px; }
+.final-score { display: flex; flex-direction: column; gap: 2px; }
+.final-score span:last-child { font-size: 64px; font-weight: 900; color: #0f766e; line-height: 1; }
+.new-best { margin-top: 8px; font-size: 20px; font-weight: 900; color: #d97706; letter-spacing: 1px; }
+#stats { display: flex; gap: 10px; margin-top: 16px; }
+#stats div { flex: 1; background: #faf3e3; border-radius: 10px; padding: 10px 4px; }
+#stats b { display: block; font-size: 28px; }
+#stats span { font-size: 13px; color: #7a6a55; }
+
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

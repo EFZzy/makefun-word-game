@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spark Ladder — a word ladder race</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">✦ SPARK LADDER</div>
+    <div id="best-line">BEST <span id="best">0</span></div>
+  </header>
+
+  <!-- Title / how-to-play screen -->
+  <section id="screen-title" class="screen">
+    <h1>SPARK<br>LADDER</h1>
+    <p class="tagline">Climb a word ladder, one letter at a time — before the clock runs out.</p>
+    <div class="panel howto">
+      <h2>HOW TO PLAY</h2>
+      <ol>
+        <li><b>Change ONE letter</b> to turn the start word into a new real word. <span class="example">FIRE → FARE → FARM → WARM</span></li>
+        <li>Reach the <b>target word</b> to bank <b>+100</b> and <b>+6 seconds</b>.</li>
+        <li><b>✦ Spark letter:</b> every ladder hides one golden letter. Any word you play that contains it scores <b>double</b>.</li>
+        <li>Clean steps build a <b>combo</b> — each step pays more than the last. A wrong word costs <b>1 life</b> and breaks the combo. You have <b>3 lives</b> and <b>120 seconds</b>.</li>
+        <li>Stuck? <b>Hint (−15)</b> shows the next word. <b>Skip</b> jumps to a new ladder.</li>
+      </ol>
+      <p class="controls">Type the word, press <b>Enter</b> to climb · <b>P</b> pause · the buttons work too</p>
+    </div>
+    <button id="btn-start" class="big-btn">▶&nbsp; START CLIMBING</button>
+    <p class="footnote">24 ladders · easy → hard · every ladder has a shortest route — find yours</p>
+  </section>
+
+  <!-- Play screen -->
+  <section id="screen-play" class="screen" hidden>
+    <div id="hud">
+      <div class="hud-box time-box">
+        <div class="hud-label">TIME <span id="time-text">120</span>s</div>
+        <div id="time-bar"><div id="time-fill"></div></div>
+      </div>
+      <div class="hud-box"><div class="hud-label">SCORE</div><div id="score" class="hud-value">0</div></div>
+      <div class="hud-box"><div class="hud-label">COMBO</div><div id="combo" class="hud-value">×0</div></div>
+      <div class="hud-box"><div class="hud-label">LIVES</div><div id="lives" class="hud-value hearts">♥♥♥</div></div>
+    </div>
+
+    <div id="ladder-card" class="panel">
+      <div id="ladder-words">
+        <div class="ladder-end"><div class="ladder-label">START</div><div id="start-word" class="tiles"></div></div>
+        <div id="ladder-arrow">➜</div>
+        <div class="ladder-end"><div class="ladder-label">TARGET</div><div id="target-word" class="tiles"></div></div>
+      </div>
+      <div id="ladder-meta">
+        <span id="progress">Step 0 of 3</span>
+        <span id="spark-badge">✦ SPARK: <b id="spark-letter">A</b> — words with it score double</span>
+      </div>
+    </div>
+
+    <div id="current-row">
+      <div class="ladder-label">YOU ARE ON</div>
+      <div id="current-word" class="tiles big"></div>
+    </div>
+
+    <div id="input-row">
+      <input id="word-input" type="text" maxlength="4" autocomplete="off" autocapitalize="characters"
+        spellcheck="false" placeholder="TYPE A WORD" aria-label="Type your next word">
+      <button id="btn-submit" class="action-btn">CLIMB ⏎</button>
+    </div>
+
+    <p id="message" class="info" role="status">Change one letter at a time. Reach the target word!</p>
+
+    <div id="chain-row">
+      <span class="ladder-label">YOUR CLIMB</span>
+      <div id="chain" class="chain"></div>
+    </div>
+
+    <div id="play-buttons">
+      <button id="btn-hint" class="small-btn">💡 HINT (−15)</button>
+      <button id="btn-skip" class="small-btn">SKIP LADDER ↷</button>
+      <button id="btn-pause" class="small-btn">❚❚ PAUSE (P)</button>
+    </div>
+  </section>
+
+  <!-- Paused screen -->
+  <section id="screen-paused" class="screen" hidden>
+    <div class="panel">
+      <h2>PAUSED</h2>
+      <p>The clock is waiting for you.</p>
+      <button id="btn-resume" class="big-btn">▶&nbsp; RESUME</button>
+    </div>
+  </section>
+
+  <!-- Game over screen -->
+  <section id="screen-over" class="screen" hidden>
+    <h1 id="end-title">TIME'S UP!</h1>
+    <p id="end-sub" class="tagline">The ladder stands where you left it.</p>
+    <div class="panel score-panel">
+      <div class="final-score"><span class="hud-label">FINAL SCORE</span><span id="final-score">0</span></div>
+      <div id="new-best" class="new-best" hidden>★ NEW BEST! ★</div>
+      <div id="stats">
+        <div><b id="stat-ladders">0</b><span>Ladders done</span></div>
+        <div><b id="stat-words">0</b><span>Words found</span></div>
+        <div><b id="stat-combo">0</b><span>Best combo</span></div>
+        <div><b id="stat-hints">0</b><span>Hints used</span></div>
+      </div>
+    </div>
+    <button id="btn-again" class="big-btn">↻&nbsp; PLAY AGAIN</button>
+    <p class="footnote">Press Enter to play again</p>
+  </section>
+
+  <p id="status" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
